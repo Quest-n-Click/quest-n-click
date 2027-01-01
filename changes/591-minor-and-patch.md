@@ -10,4 +10,5 @@
   at `=7.0.0`. For contributors, `@biomejs/biome@2.6.12` (a union type that fits on one line is now written on one
   line), `playwright@1.66.1` with the Linux browser jobs' image (`mcr.microsoft.com/playwright:v1.66.1-noble`, pinned
   by its index digest) moved with it, `typescript@7.1.2`, `vite@8.4.5`, `knip@6.58.0` and the Studio Server's
-  `jose@6.3.1`.
+  `jose@6.3.1`. `npm run e2e:pwa` reads WebKit's teardown in its newer wording too
+  (`Cache API operation failed: Context is stopped`, only after every check passed), as `npm run e2e` already did.

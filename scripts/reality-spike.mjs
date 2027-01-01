@@ -93,11 +93,11 @@ const gz = gzipSync(bundled.outputFiles[0].contents, { level: 9 }).length;
 
 const { biscuitLib } = await tsImport('../bridge/src/biscuit.ts', import.meta.url);
 const b = await biscuitLib();
-const root = new b.KeyPair(b.SignatureAlgorithm.Ed25519);
+const root = new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
 let t = performance.now();
 const builder = b.Biscuit.builder();
 builder.addCode('right("game:demo", "player:p1", "source:mail", "signal:mail.answer.correct");');
-const token = builder.build(root.getPrivateKey());
+const token = builder.build(root);
 const block = b.Biscuit.block_builder();
 block.addCode('check if time($t), $t <= 2030-01-01T00:00:00Z;');
 const attenuated = token.appendBlock(block).toBase64();

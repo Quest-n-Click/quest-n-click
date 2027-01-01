@@ -36,10 +36,8 @@ export async function tenantBridge(
   } = {},
 ) {
   const b = await biscuitLib();
-  const root = o.rootPrivate
-    ? b.KeyPair.fromPrivateKey(b.PrivateKey.fromString(o.rootPrivate))
-    : new b.KeyPair(b.SignatureAlgorithm.Ed25519);
-  const rootPrivate = root.getPrivateKey().toString();
+  const root = o.rootPrivate ? b.PrivateKey.fromString(o.rootPrivate) : new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
+  const rootPrivate = root.toString();
   const manifest = realityManifest(signals())!;
   const tenantId = o.tenantId ?? 'default';
   const admin = `operator-of-${tenantId}`;

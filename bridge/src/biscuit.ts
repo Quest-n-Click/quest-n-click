@@ -22,7 +22,7 @@ function moduleDir(): string {
   return join(pkg, 'module');
 }
 
-/** The Biscuit library, once (classes `KeyPair`, `Biscuit`, `AuthorizerBuilder`…). */
+/** The Biscuit library, once (classes `PrivateKey`, `Biscuit`, `AuthorizerBuilder`…). */
 export function biscuitLib(): Promise<Glue> {
   loading ??= (async () => {
     const dir = moduleDir();
@@ -48,10 +48,13 @@ export function biscuitLib(): Promise<Glue> {
   return loading;
 }
 
-/** The class of a Biscuit error, as the specification's samples name them: Format, FailedLogic, Execution. */
+/**
+ * The class of a Biscuit error, as the specification's samples name them: Format, FailedLogic, Execution. Since
+ * biscuit-wasm 0.7 an error is a tagged object, `{ type: 'failed_logic', value }`; 0.6 threw `{ FailedLogic: … }`.
+ */
 export function errorClass(e: unknown): 'Format' | 'FailedLogic' | 'Execution' {
-  const kind = e && typeof e === 'object' ? Object.keys(e)[0] : undefined;
-  if (kind === 'FailedLogic') return 'FailedLogic';
-  if (kind === 'RunLimit' || kind === 'Execution') return 'Execution';
+  const kind = e && typeof e === 'object' ? ((e as { type?: unknown }).type ?? Object.keys(e)[0]) : undefined;
+  if (kind === 'failed_logic' || kind === 'FailedLogic') return 'FailedLogic';
+  if (kind === 'run_limit' || kind === 'execution' || kind === 'RunLimit' || kind === 'Execution') return 'Execution';
   return 'Format';
 }

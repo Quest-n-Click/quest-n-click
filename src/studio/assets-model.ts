@@ -7,9 +7,7 @@ import { must } from '../engine/core/must';
 import { apiUrl } from './api-base';
 
 export type Sel =
-  | { type: 'sheet'; id: string }
-  | { type: 'decor'; id: string }
-  | { type: 'sounds'; kind: 'music' | 'sfx' };
+  { type: 'sheet'; id: string } | { type: 'decor'; id: string } | { type: 'sounds'; kind: 'music' | 'sfx' };
 export type Filter = 'all' | 'used' | 'unused' | 'missing';
 /** A badge of the tree: its class (`miss`, `unprep`, `unused`), its count, its title. */
 type Badge = [string, number, string];

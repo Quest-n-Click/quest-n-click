@@ -47,7 +47,7 @@ export interface ChunkStore {
 }
 
 /** What one link's hash covers: the entry without its digest, its draws, its events, the clock after it. */
-export function linkPayload(l: TapeLink): unknown {
+function linkPayload(l: TapeLink): unknown {
   const { digest: _d, rnd, ...entry } = l.entry;
   return { entry, rnd: rnd ?? [], events: l.events, logicalSteps: l.logicalSteps, logicalTime: l.logicalTime };
 }

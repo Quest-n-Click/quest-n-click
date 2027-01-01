@@ -467,8 +467,11 @@ const tolerated = refused.length <= MAX_REFUSED;
 const swMiss = /^Failed to load resource: the server responded with a status of 500\b/;
 let swExcused = 0;
 // WebKit's "Context is stopped" (4.1.20, seen twice on CI, #111 and #118): the browser's context stopping as the run
-// ends, after every check of the scenario passed. Reported, not counted, then only; before, it is a failure.
-const contextStopped = (e) => checked && name === 'webkit' && e.trim() === 'Context is stopped';
+// ends, after every check of the scenario passed. Reported, not counted, then only; before, it is a failure. Since
+// Playwright 1.66 (#591) WebKit words it "Cache API operation failed: Context is stopped" when the worker's cache was
+// busy as the context stopped: the same teardown, the same rule.
+const contextStopped = (e) =>
+  checked && name === 'webkit' && /^(?:Cache API operation failed: )?Context is stopped$/.test(e.trim());
 const stopped = errors.filter(contextStopped).length;
 if (stopped) {
   console.log(

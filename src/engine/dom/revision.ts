@@ -161,7 +161,7 @@ export class RevisionGuard {
 }
 
 /** The question, as a dialog in `host` (default `fallback()`): Resume here, Restart, Stay in the save's revision. */
-export function askInPage(fallback: () => HTMLElement): Ask {
+function askInPage(fallback: () => HTMLElement): Ask {
   return (saved, here, host) =>
     new Promise((done) => {
       const d = el('div', 'dim');

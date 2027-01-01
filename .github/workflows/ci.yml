@@ -388,7 +388,7 @@ jobs:
     # (`--with-deps` fetched 52 MB of fonts and libraries, at 50 kB/s on a bad day). Its version is the lockfile's
     # (tests/ci-plan.test.ts). Root in it: Firefox wants HOME to be root's.
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 40
     strategy:
@@ -491,7 +491,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 40
     env:
@@ -537,7 +537,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 45
     continue-on-error: ${{ matrix.experimental }}
@@ -654,7 +654,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 20
     env:
@@ -681,7 +681,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 30
     env:
@@ -705,7 +705,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 30
     env:
@@ -787,7 +787,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 45
     strategy:
@@ -841,7 +841,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 30
     env:
@@ -881,7 +881,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 30
     env:
@@ -922,7 +922,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Playwright's image, as `reality`'s (#261).
     container:
-      image: 'mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5'
+      image: 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
       options: --init --ipc=host
     timeout-minutes: 30
     strategy:

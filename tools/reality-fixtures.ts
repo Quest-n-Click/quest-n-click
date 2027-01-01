@@ -319,7 +319,7 @@ if (process.argv.includes('--signals-only')) process.exit(0);
 // at every run, never the verdicts.
 const b = await biscuitLib();
 const rootPriv = `ed25519-private/${'33'.repeat(32)}`;
-const kp = b.KeyPair.fromPrivateKey(b.PrivateKey.fromString(rootPriv));
+const kp = b.PrivateKey.fromString(rootPriv);
 const pub = kp.getPublicKey().toString();
 const grant = {
   connector: 'mail-1',

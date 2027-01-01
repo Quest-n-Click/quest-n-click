@@ -33,7 +33,7 @@ async function realityCheck(): Promise<Check> {
   try {
     const { biscuitLib } = await import('../bridge/src/biscuit');
     const b = await biscuitLib();
-    new b.KeyPair(b.SignatureAlgorithm.Ed25519);
+    new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
     return { name: 'Reality Bridge', ok: true, detail: 'Ed25519 in WebCrypto, Biscuit (WebAssembly) loads' };
   } catch {
     // The Bridge is optional: a game that does not run one never needs Biscuit.

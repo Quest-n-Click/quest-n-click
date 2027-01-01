@@ -55,7 +55,7 @@ async function setup(
   } = {},
 ) {
   const b = await biscuitLib();
-  const root = new b.KeyPair(b.SignatureAlgorithm.Ed25519);
+  const root = new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
   const ev = (await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])) as CryptoKeyPair;
   const raw = Buffer.from(await crypto.subtle.exportKey('raw', ev.publicKey)).toString('base64url');
   const manifest = realityManifest(signals())!;
@@ -77,7 +77,7 @@ async function setup(
     log: (l) => logs.push(l),
     ...(o.now ? { now: o.now } : {}),
   });
-  const mail = await grantToken(root.getPrivateKey().toString(), {
+  const mail = await grantToken(root.toString(), {
     connector: 'mail-1',
     gameId: 'signals',
     sources: ['mail'],
@@ -88,7 +88,7 @@ async function setup(
     expiresAt: Date.now() + 3_600_000,
   });
   const hookSecret = 'hook-secret';
-  const hookToken = await grantToken(root.getPrivateKey().toString(), {
+  const hookToken = await grantToken(root.toString(), {
     connector: 'hook',
     gameId: 'signals',
     sources: ['webhook'],

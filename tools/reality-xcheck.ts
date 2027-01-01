@@ -24,13 +24,16 @@ interface Samples {
     filename: string;
     validations: Record<
       string,
-      { authorizer_code?: string; result: { Ok?: unknown; Err?: Record<string, unknown> }; revocation_ids: string[] }
+      { authorizer_code?: string; result: { type: string; value?: { type?: string } }; revocation_ids: string[] }
     >;
   }[];
 }
 const samples = JSON.parse(readFileSync(join(DIR, 'samples.json'), 'utf8')) as Samples;
-const expected = (r: { Ok?: unknown; Err?: Record<string, unknown> }) =>
-  r.Ok !== undefined ? 'Ok' : (Object.keys(r.Err ?? {})[0] ?? '?');
+// The samples since biscuit-auth 7 use its JSON encoding, adjacently tagged and snake_case:
+// `{ type: 'ok' }`, `{ type: 'err', value: { type: 'failed_logic', … } }`, named here as the verdicts are.
+const pascal = (s: string) => s.replace(/(^|_)(\w)/g, (_, _u, c: string) => c.toUpperCase());
+const expected = (r: Samples['testcases'][number]['validations'][string]['result']) =>
+  r.type === 'ok' ? 'Ok' : r.type === 'err' && r.value?.type ? pascal(r.value.type) : '?';
 
 async function javascript(): Promise<Verdict[]> {
   const b = await biscuitLib();

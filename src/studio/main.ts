@@ -28,17 +28,7 @@ import { gameLink } from './game-origin';
 import { gateScreen, hostedStudio, type Me, whoAmI } from './hosted';
 
 type TabId =
-  | 'rooms'
-  | 'storyboard'
-  | 'map'
-  | 'assets'
-  | 'voices'
-  | 'music'
-  | 'check'
-  | 'play'
-  | 'language'
-  | 'remix'
-  | 'notes';
+  'rooms' | 'storyboard' | 'map' | 'assets' | 'voices' | 'music' | 'check' | 'play' | 'language' | 'remix' | 'notes';
 const TABS: [TabId, string][] = [
   ['rooms', 'Rooms'],
   ['storyboard', 'Storyboard'],

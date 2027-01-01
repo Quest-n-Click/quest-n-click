@@ -8,8 +8,8 @@ import { attenuate, authorize, grantToken, type Grant, type Proposal } from '../
 const NOW = Date.UTC(2026, 9, 6, 12);
 const keys = async () => {
   const b = await biscuitLib();
-  const kp = new b.KeyPair(b.SignatureAlgorithm.Ed25519);
-  return { priv: kp.getPrivateKey().toString(), pub: kp.getPublicKey().toString() };
+  const kp = new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
+  return { priv: kp.toString(), pub: kp.getPublicKey().toString() };
 };
 const grant: Grant = {
   connector: 'mail-1',

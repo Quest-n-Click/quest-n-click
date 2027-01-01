@@ -48,8 +48,7 @@ export interface Proposal {
 }
 
 export type Authorization =
-  | { ok: true; revocationIds: string[] }
-  | { ok: false; code: 'format' | 'denied' | 'revoked'; reason: string };
+  { ok: true; revocationIds: string[] } | { ok: false; code: 'format' | 'denied' | 'revoked'; reason: string };
 
 /** Datalog's string literal (identifiers are checked by the protocol's schema; quotes and backslashes escaped anyway). */
 const lit = (s: string) => JSON.stringify(s);

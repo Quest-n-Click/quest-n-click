@@ -56,8 +56,8 @@ class WindowStore extends MemoryBridgeStore {
 
 async function setup(o: { store?: BridgeStore; limits?: BridgeConfig['limits']; now?: () => number } = {}) {
   const b = await biscuitLib();
-  const root = new b.KeyPair(b.SignatureAlgorithm.Ed25519);
-  const rootPriv = root.getPrivateKey().toString();
+  const root = new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
+  const rootPriv = root.toString();
   const rootPub = root.getPublicKey().toString();
   const ev = (await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])) as CryptoKeyPair;
   const raw = Buffer.from(await crypto.subtle.exportKey('raw', ev.publicKey)).toString('base64url');

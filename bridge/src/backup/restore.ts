@@ -9,8 +9,7 @@ import { TENANTS_SQL } from './snapshot';
 import { REPLACED } from './tables';
 
 export type RestoreOutcome =
-  | { ok: true; tenants: number; runs: number; daily: number; quotas?: number }
-  | { ok: false; why: string };
+  { ok: true; tenants: number; runs: number; daily: number; quotas?: number } | { ok: false; why: string };
 export type RestoreMode = 'merge' | 'replace-store';
 export interface RestoreOptions {
   force: boolean;

@@ -31,7 +31,7 @@ export interface TestBridge {
 
 export async function startBridge(limits?: BridgeConfig['limits']): Promise<TestBridge> {
   const b = await biscuitLib();
-  const root = new b.KeyPair(b.SignatureAlgorithm.Ed25519);
+  const root = new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
   const ev = (await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])) as CryptoKeyPair;
   const raw = Buffer.from(await crypto.subtle.exportKey('raw', ev.publicKey)).toString('base64url');
   const store = new MemoryBridgeStore();
@@ -58,7 +58,7 @@ export async function startBridge(limits?: BridgeConfig['limits']): Promise<Test
     url,
     store,
     token: (o) =>
-      grantToken(root.getPrivateKey().toString(), {
+      grantToken(root.toString(), {
         connector: o.connector,
         gameId: 'signals',
         sources: o.sources,

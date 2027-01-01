@@ -258,9 +258,7 @@ export function nextRevision(
 
 /** How git reaches the wiki: a token (HTTPS, as actions/checkout passes it, never in a URL) or a deploy key (SSH). */
 export type WikiAuth =
-  | { kind: 'token'; token: string }
-  | { kind: 'key'; keyFile: string; knownHosts: string }
-  | { kind: 'none' };
+  { kind: 'token'; token: string } | { kind: 'key'; keyFile: string; knownHosts: string } | { kind: 'none' };
 
 /** GitHub's SSH host keys (https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). */
 const GITHUB_KNOWN_HOSTS =

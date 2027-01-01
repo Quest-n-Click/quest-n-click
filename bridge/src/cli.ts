@@ -181,7 +181,7 @@ export async function main(args: string[], game?: { manifest: RealityManifest | 
     }
     mkdirSync(dir, { recursive: true });
     const b = await biscuitLib();
-    const root = new b.KeyPair(b.SignatureAlgorithm.Ed25519);
+    const root = new b.PrivateKey(b.SignatureAlgorithm.Ed25519);
     const ev = (await webcrypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])) as CryptoKeyPair;
     const admin = randomBytes(32).toString('base64url');
     const audience = arg(args, 'audience') ?? 'bridge.local';
@@ -212,7 +212,7 @@ export async function main(args: string[], game?: { manifest: RealityManifest | 
       ...(arg(args, 'signal-version') === '2' ? { signalVersion: 2 as const } : {}),
       ...(arg(args, 'hosts') ? { hosts: arg(args, 'hosts')!.split(',') } : {}),
     };
-    const rootPrivate = root.getPrivateKey().toString();
+    const rootPrivate = root.toString();
     // The demonstration webhooks (one per source, every signal of it, any player, may confirm pairings): what makes
     // a development Bridge usable at once, and too wide for one on the Internet, where each connector gets its own
     // `grant`. `--no-demo-webhooks` leaves them out; their tokens live --demo-days (30).

@@ -9,7 +9,7 @@
       "version": "0.0.0",
       "license": "MIT",
       "dependencies": {
-        "@biscuit-auth/biscuit-wasm": "^0.6.0",
+        "@biscuit-auth/biscuit-wasm": "^0.7.0",
         "zod": "^4.6.7"
       },
       "bin": {
@@ -32,9 +32,9 @@
       }
     },
     "node_modules/@biscuit-auth/biscuit-wasm": {
-      "version": "0.6.0",
-      "resolved": "https://registry.npmjs.org/@biscuit-auth/biscuit-wasm/-/biscuit-wasm-0.6.0.tgz",
-      "integrity": "sha512-QM4rZU+f/WI1tr2vPMCErrGXrJdfK4mTiY1m/JyR1eIiOIJOzoHUHf3Z+hE2a1+Dt9vm6wgGyJg89S871JN7BQ==",
+      "version": "0.7.0",
+      "resolved": "https://registry.npmjs.org/@biscuit-auth/biscuit-wasm/-/biscuit-wasm-0.7.0.tgz",
+      "integrity": "sha512-9ZalnYGOBSi2dQm86/cmcLj5BfmYJ6i/olLhcIwfB67qGueT36z4PX7P1xYFaD7ywQfITB7BBJ8yaavFblfc6w==",
       "license": "Apache-2.0",
       "engines": {
         "node": ">=22.0.0"

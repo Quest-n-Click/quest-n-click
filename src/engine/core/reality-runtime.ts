@@ -25,7 +25,7 @@ export function compact(st: RealityState): void {
 }
 
 /** Whether this delivery was applied already (below the cursor, or an id seen above it). */
-export const seenBefore = (st: RealityState | undefined, x: Pick<ExternalEntry, 'id' | 'sequence'>): boolean =>
+const seenBefore = (st: RealityState | undefined, x: Pick<ExternalEntry, 'id' | 'sequence'>): boolean =>
   !!st && (x.sequence <= st.cursor || st.applied[x.id] !== undefined);
 
 export async function receive(eng: Engine, x: ExternalEntry): Promise<ReceiveResult> {
